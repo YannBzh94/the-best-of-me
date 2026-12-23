@@ -189,6 +189,7 @@ a{color:var(--gold)}
 <script src="themes.js"></script>
 <script>
 "use strict";
+const APP_VERSION = "2026-12-24";
 /* ---------- Stockage (IndexedDB) ---------- */
 const DB = (() => {
   let p;
@@ -748,6 +749,9 @@ function openSettings() {
     </div>
     <div class="row" style="margin-top:18px;border-top:1px solid var(--line);padding-top:14px">
       <button class="btn small danger" id="sReset">Restaurer les thèmes d'origine</button>
+      <button class="btn small" id="sUpdate">🔄 Forcer la mise à jour</button>
+    </div>
+    <div class="small" style="margin-top:10px">Version de l'appli : ${APP_VERSION} · exemples v${window.SEED_VERSION || 1} · ${S.themes.reduce((a, t) => a + t.prompts.length, 0)} prompts
     </div>`);
   const fill = () => {
     const k = $("#sProv").value; $("#sKey").value = s.keys[k] || ""; $("#sModel").value = s.models[k] || PROVIDERS[k].model;
@@ -759,6 +763,14 @@ function openSettings() {
     const k = $("#sProv").value; s.provider = k; s.keys[k] = $("#sKey").value.trim();
     const m = $("#sModel").value.trim(); if (m && m !== PROVIDERS[k].model) s.models[k] = m; else delete s.models[k];
     saveSettings(); closeModal(); toast("Réglages enregistrés");
+  };
+  $("#sUpdate").onclick = async () => {
+    toast("Mise à jour…");
+    try {
+      if ("serviceWorker" in navigator) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+      if (window.caches) for (const k of await caches.keys()) await caches.delete(k);
+    } catch {}
+    location.replace(location.pathname + "?v=" + Date.now()); // tes photos, thèmes et galerie sont conservés
   };
   $("#sReset").onclick = async () => {
     if (!confirm("Ajouter à nouveau les thèmes et exemples d'origine ? Tes thèmes perso sont conservés.")) return;
@@ -794,7 +806,7 @@ function mergeSeed() {
   S.themeId = S.themes[0]?.id || null;
   S.gallery = ((await DB.all()) || []).sort((a, b) => b.created - a.created);
   renderSlots(); renderThemes(); renderCurrent();
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
 })();
 </script>
 </body>
