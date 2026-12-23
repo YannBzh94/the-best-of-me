@@ -2,7 +2,7 @@
 // Chaque prompt peut être modifié, supprimé ou complété depuis l'appli.
 // "source" crédite le photographe / créateur. « prompt original » = rédigé pour l'appli dans ce style.
 // Augmenter SEED_VERSION ajoute les nouveaux exemples chez les utilisateurs existants sans toucher à leurs prompts.
-window.SEED_VERSION = 10;
+window.SEED_VERSION = 11;
 window.SEED_THEMES = [
   {
     "id": "cinema",
@@ -717,6 +717,63 @@ window.SEED_THEMES = [
         "source": "@cristinakerk",
         "text": "Portrait based on the person in the uploaded photo: facial features, hairstyle, hair color, and freckles, if any, just like in the photo. Wearing a fitted black turtleneck. 2D anime cartoon style: exuberant joy, huge sparkling eyes with stars, wide smile, sweat drops and motion lines around the head, hatched blush lines. Very thick black outlines, vibrant flat colors. Shoulders-up portrait, centered, solid cool light-gray background. No text or logos. 3:4 aspect ratio.",
         "format": "3:4"
+      }
+    ]
+  },
+  {
+    "id": "noel",
+    "name": "Noël",
+    "emoji": "🎄",
+    "color": "#b91c1c",
+    "prompts": [
+      {
+        "id": "noel-comics50",
+        "title": "Comics américain années 50",
+        "source": "@cristinakerk",
+        "text": "Retro 1950s American comic book illustration keeping strict facial likeness from the reference image, playful confident grin. Wearing a classic winter coat and plaid scarf outdoors with falling snow and vintage holiday lights. Bold ink outlines, halftone Ben-Day dot shading, warm muted red-green-cream palette, 4:5 vertical, no text.",
+        "format": "4:5"
+      },
+      {
+        "id": "noel-kawaii",
+        "title": "Kawaii pull de Noël",
+        "source": "@cristinakerk",
+        "text": "Cute kawaii vector cartoon portrait retaining faithful facial features from the reference image, joyful expression. Slightly stylized proportions, wearing an oversized ugly Christmas sweater with reindeer and a fluffy beanie, surrounded by tiny sparkles and candy canes. Clean bold outlines, flat pastel-festive colors, glossy sticker highlights, 4:5 vertical, no text.",
+        "format": "4:5"
+      },
+      {
+        "id": "noel-papier",
+        "title": "Collage papier découpé",
+        "source": "@cristinakerk",
+        "text": "Layered cut-paper collage cartoon portrait keeping strict facial likeness from the reference image, cheerful expression. Constructed from textured matte cardstock cutouts with delicate drop shadows, wearing a green winter coat and patterned scarf amidst layered paper snowflakes, stars, and a geometric Christmas tree. Crisp geometric edges, tactile craft aesthetic, festive red-emerald-cream palette, 4:5 vertical, no text.",
+        "format": "4:5"
+      },
+      {
+        "id": "noel-pixel",
+        "title": "Pixel art 16-bit",
+        "source": "@cristinakerk",
+        "text": "Detailed 16-bit pixel art portrait preserving the recognizable facial features and hairstyle of the reference image, playful smile. Wearing a festive holiday sweater and Santa hat in front of a cozy pixelated fireplace with twinkling tree lights and falling pixel snow outside a window. Crisp retro video game palette, clean pixel dithering, nostalgic SNES aesthetic, 4:5 vertical, no text.",
+        "format": "4:5"
+      },
+      {
+        "id": "noel-1930",
+        "title": "Cartoon rétro années 30",
+        "source": "@cristinakerk",
+        "text": "Vintage 1930s rubber hose cartoon portrait keeping strict facial likeness and recognizable hairstyle from the reference image, cheerful playful grin. Wearing a classic winter sweater and Santa hat, surrounded by bouncing musical notes, retro stars, and falling snowflakes in front of a cozy vintage fireplace. Sepia, muted cream, cherry red, and faded teal palette, subtle film grain, hand-inked wobbly outlines, pie-cut vintage eyes adapted to her features, 4:5 vertical, no text.",
+        "format": "4:5"
+      },
+      {
+        "id": "noel-anime",
+        "title": "Anime, chocolat chaud",
+        "source": "@cristinakerk",
+        "text": "Detailed anime film portrait preserving the exact face and likeness of the reference image, gentle serene smile. Holding a steaming mug of hot cocoa by a frosted window with golden bokeh city lights and soft snow outside. Painterly cel-shading, luminous atmospheric lighting, crisp fine line art, 4:5 vertical, no text.",
+        "format": "4:5"
+      },
+      {
+        "id": "noel-3d",
+        "title": "Film d'animation 3D, sapin",
+        "source": "@cristinakerk",
+        "text": "3D animated movie character portrait using the exact facial identity, bone structure, and features of the reference image, warm smile. Wearing a cozy red knit sweater and Santa hat in a softly lit room with a glowing Christmas tree. Subsurface skin scattering, expressive glossy eyes, cinematic rim lighting, shallow depth of field, 4:5 vertical, no text.",
+        "format": "4:5"
       }
     ]
   }
