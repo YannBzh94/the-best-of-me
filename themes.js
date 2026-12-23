@@ -2,7 +2,7 @@
 // Chaque prompt peut être modifié, supprimé ou complété depuis l'appli.
 // "source" crédite le photographe / créateur. « prompt original » = rédigé pour l'appli dans ce style.
 // Augmenter SEED_VERSION ajoute les nouveaux exemples chez les utilisateurs existants sans toucher à leurs prompts.
-window.SEED_VERSION = 8;
+window.SEED_VERSION = 9;
 window.SEED_THEMES = [
   {
     "id": "cinema",
@@ -639,6 +639,77 @@ window.SEED_THEMES = [
         "title": "Plage en noir & blanc",
         "source": "@prompts_photo (traduit du russe)",
         "text": "Preserve appearance 100%: do not change facial features or proportions. Black-and-white photograph shot on an iPhone camera: a woman stands on the seashore with her back to the camera, looking over her shoulder, one arm lowered along the body, the other softly bent. In the background, a calm sea and a wide, beautiful cloudy sky, low horizon. She wears a fitted black midi slip dress with thin straps, minimalist. Hairstyle: romantic cascade — hair loose, styled in voluminous layers with soft waves creating movement and lightness; strands falling naturally, without stiff hold. Makeup: matte lipstick. Thin-framed sunglasses slightly lowered on the nose."
+      }
+    ]
+  },
+  {
+    "id": "cartoon",
+    "name": "Cartoon & animation",
+    "emoji": "🎨",
+    "color": "#db2777",
+    "prompts": [
+      {
+        "id": "cart-caricature",
+        "title": "Caricature 3D clin d'œil",
+        "source": "@cristinakerk",
+        "text": "Create a cute, funny 3D animated caricature based on the person in the reference photo. Preserve her recognizable facial features, long dark hairstyle, hair color, and natural skin tone. Give her an oversized head, small body, large expressive eyes, exaggerated rosy cheeks, and a playful wink with a wide smile and slightly visible tongue. She wears a loose black turtleneck. Smooth, soft 3D shapes, vibrant colors, bright studio lighting, and a charming animated-comedy aesthetic. Waist-up portrait, centered, solid light-gray background. No text or logos. 3:4 aspect ratio.",
+        "format": "3:4"
+      },
+      {
+        "id": "cart-aquarelle",
+        "title": "Aquarelle japonaise",
+        "source": "@cristinakerk",
+        "text": "Poetic Japanese hand-drawn cartoon still (not realistic) matching uploaded photo's face, hair, and freckles. Fitted black turtleneck. Simplified soft face, rounded cheeks, big kind expressive eyes, small single-line nose, closed mouth with gentle dreamy smile. Thin lively pencil outlines, transparent flat watercolor washes, soft edge blooms, plenty of white paper showing. Hair in large drawn locks matching photo, looking slightly aside. Centered shoulders-up, white watercolor paper background, no text or logos. 3:4.",
+        "format": "3:4"
+      },
+      {
+        "id": "cart-2000s",
+        "title": "Série animée années 2000",
+        "source": "@cristinakerk",
+        "text": "2D early-2000s animated series character matching uploaded photo's face, hair, and freckles. Fitted black turtleneck. Bold angular shapes, exaggerated head, big eyes, sly smirk. Thick clean outlines, bright flat colors with almost no shading. Centered shoulders-up, solid dark-graphite background, no text or logos. 3:4.",
+        "format": "3:4"
+      },
+      {
+        "id": "cart-y2k",
+        "title": "Cartoon Y2K pailleté",
+        "source": "@cristinakerk",
+        "text": "Cartoon illustration in Y2K aesthetic, like a stylish early-2000s animated series character (not a photo), matching uploaded photo's face, hair, and freckles. Fitted black turtleneck. Larger head, huge almond eyes with long lashes and catchlights, small nose, smooth textureless doll-like skin, flat fills with glossy highlights. Y2K details: pink eyelid glitter, chrome butterfly hair clips, holographic stars, soft pink-lilac glow. Playful gaze, slight closed-mouth smile. Centered shoulders-up, solid silver-gray background, no text or logos. 3:4.",
+        "format": "3:4"
+      },
+      {
+        "id": "cart-1930",
+        "title": "Cartoon vintage années 30",
+        "source": "@cristinakerk",
+        "text": "Portrait based on the person in the uploaded photo: facial features, hairstyle, hair color, and freckles, if any, just like in the photo. Wearing a fitted black turtleneck. Vintage 1930s cartoon style: stretchy rounded shapes, pie-cut eyes, thick hand-drawn ink outlines, light old-film wear, muted sepia and cream palette. Shoulders-up portrait, centered, solid black background. No text or logos. 3:4 aspect ratio.",
+        "format": "3:4"
+      },
+      {
+        "id": "cart-film3d",
+        "title": "Film d'animation 3D",
+        "source": "@cristinakerk",
+        "text": "Stylized 3D animated feature-film still matching uploaded photo's face, hair, and freckles. Fitted black turtleneck. Oversized head, big round eyes with large irises and bright catchlights, tiny nose, small mouth, soft round cheeks, small chin, warm smile. Smooth matte-plastic skin without pores or strands; hair in solid smooth clumps with broad highlights. Soft cinematic light, centered shoulders-up, solid milky-white background, no text or logos. 3:4.",
+        "format": "3:4"
+      },
+      {
+        "id": "cart-gothique",
+        "title": "Marionnette gothique",
+        "source": "@cristinakerk",
+        "text": "Portrait matching uploaded photo's face, hair, and freckles. Fitted black turtleneck. Gothic stop-motion puppet, exaggerated proportions, teardrop head, small pointed chin. Huge round eyes with soft dark circles and thin stroke lashes, tiny nose, mysterious half-smile. Long thin neck into head, pale porcelain skin with subtle gray-blue tint. Doll-like hair strands as main color accent. Palette: black, smoky blue, white, hair color. Minimalist graphic shot, cool side light, deep shadows, direct gaze. Cute whimsical style, not scary. Centered shoulders-up, solid smoky-blue background, no props or text. 3:4.",
+        "format": "3:4"
+      },
+      {
+        "id": "cart-lunettes",
+        "title": "Perso 3D à grosses lunettes",
+        "source": "@cristinakerk",
+        "text": "Portrait based on the person in the uploaded photo: facial features, hairstyle, hair color, and freckles, if any, just like in the photo. Wearing an oversized black turtleneck. Funny 3D animated movie character: large round head, huge perfectly round saucer eyes with small pupils, large round glasses with thin frames, small button nose, tiny mouth, sticking-out ears, hairstyle as in the photo. Deadpan and slightly bewildered expression: one eyebrow raised, lips pursed into a dot, looking straight into the camera. Soft matte 3D rendering, visible fabric and hair texture, soft studio lighting. Chest-up portrait, centered, solid dusty greenish-gray background. No text or logos. 3:4 aspect ratio.",
+        "format": "3:4"
+      },
+      {
+        "id": "cart-anime",
+        "title": "Anime 2D explosion de joie",
+        "source": "@cristinakerk",
+        "text": "Portrait based on the person in the uploaded photo: facial features, hairstyle, hair color, and freckles, if any, just like in the photo. Wearing a fitted black turtleneck. 2D anime cartoon style: exuberant joy, huge sparkling eyes with stars, wide smile, sweat drops and motion lines around the head, hatched blush lines. Very thick black outlines, vibrant flat colors. Shoulders-up portrait, centered, solid cool light-gray background. No text or logos. 3:4 aspect ratio.",
+        "format": "3:4"
       }
     ]
   }
