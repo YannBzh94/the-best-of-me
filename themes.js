@@ -2,7 +2,7 @@
 // Chaque prompt peut être modifié, supprimé ou complété depuis l'appli.
 // "source" crédite le photographe / créateur. « prompt original » = rédigé pour l'appli dans ce style.
 // Augmenter SEED_VERSION ajoute les nouveaux exemples chez les utilisateurs existants sans toucher à leurs prompts.
-window.SEED_VERSION = 9;
+window.SEED_VERSION = 10;
 window.SEED_THEMES = [
   {
     "id": "cinema",
@@ -648,6 +648,13 @@ window.SEED_THEMES = [
     "emoji": "🎨",
     "color": "#db2777",
     "prompts": [
+      {
+        "id": "cart-mini-moi",
+        "title": "Moi et mon mini-moi 3D",
+        "source": "@nano_banana_ibot",
+        "text": "Transform the uploaded person into a premium studio portrait featuring both a realistic human version and a Pixar-inspired 3D mini version of the same person.\n\nFORMAT LOCK\nVertical 3:4 composition. Full-body portrait. Clean centered composition. Minimalist light-gray seamless studio background. Premium commercial photography.\n\nIDENTITY LOCK\nUse the uploaded image as the only identity source. Preserve the exact facial identity, facial structure, skin tone, hairstyle, glasses, tattoos, outfit, body proportions, and recognizable appearance. Both characters must clearly represent the same person.\n\nREALISTIC CHARACTER\nPlace the realistic person behind the mini character with a relaxed, confident posture. Rest one hand naturally on the mini character's oversized head. Maintain realistic skin texture, clothing details, and professional studio-quality lighting.\n\nPIXAR MINI CHARACTER\nCreate a premium Pixar-inspired 3D mini version of the same person with a large expressive head, smaller body, bright eyes, soft facial features, and playful proportions. Preserve the same hairstyle, glasses, tattoos, clothing, and recognizable facial identity in a stylized form.\n\nPOSE & COMPOSITION\nThe Pixar mini character stands slightly closer to the camera while the realistic person stands behind. Both look directly at the camera with natural smiles and friendly interaction. The relationship should feel playful, warm, and visually balanced.\n\nLIGHTING & STYLE\nSoft professional studio lighting. Gentle shadows. Cinematic reflections. Ultra-detailed skin and fabric textures. Premium commercial photography. Pixar-quality 3D rendering. Luxury Instagram campaign aesthetic. Sharp focus. Ultra-realistic 8K quality.\n\nNEGATIVE PROMPT:\nAvoid changing the person's identity, hairstyle, glasses, tattoos, outfit, or proportions. Avoid blurry details, distorted anatomy, extra limbs, unrealistic expressions, plastic textures, cluttered backgrounds, text, logos, watermarks, or low-quality rendering.",
+        "format": "3:4"
+      },
       {
         "id": "cart-caricature",
         "title": "Caricature 3D clin d'œil",
