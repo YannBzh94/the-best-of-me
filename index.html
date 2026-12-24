@@ -118,6 +118,7 @@ a{color:var(--gold)}
         <li>Visage net, bien éclairé, sans lunettes de soleil.</li>
         <li>Varie les angles : face, trois-quarts, profil, plan buste.</li>
         <li>Uniquement des photos de toi, ou de personnes qui ont donné leur accord.</li>
+        <li>Thème 👨‍👩‍👧 Portraits famille : mets une photo par personne (ou une photo de groupe), 4 photos maximum.</li>
         <li>Les photos restent sur ton téléphone ; elles ne partent vers l'IA qu'au moment de la génération.</li>
       </ul>
     </div>
@@ -189,7 +190,7 @@ a{color:var(--gold)}
 <script src="themes.js"></script>
 <script>
 "use strict";
-const APP_VERSION = "2026-12-24";
+const APP_VERSION = "2026-12-24b";
 /* ---------- Stockage (IndexedDB) ---------- */
 const DB = (() => {
   let p;
@@ -467,16 +468,21 @@ $("#btnSavePrompt").onclick = () => {
   editPrompt(S.themes.find(t => t.id === S.current?.themeId) || curTheme(), null, text);
 };
 
+function currentPromptObj() {
+  const t = S.themes.find(x => x.id === S.current?.themeId);
+  return t?.prompts.find(x => x.id === S.current?.promptId);
+}
 function buildPrompt(userPrompt, n, ar) {
-  const ref = n > 1
-    ? `The ${n} attached reference photos all show the same person.`
-    : `The attached reference photo shows the person to feature.`;
-  return `${ref} Use them strictly as identity reference: keep the face, facial features, eye color, skin tone, hairline, hair, age and body build exactly identical and instantly recognizable. Do not copy the background, clothing, lighting or pose of the reference photos unless the description asks for it. Wherever the description says "the man/woman/person in the attached photo", it means this person.
+  const multi = !!currentPromptObj()?.multi;
+  const ref = multi
+    ? `The ${n} attached reference photo${n > 1 ? "s show the people" : " shows the people"} to feature (each photo may show one or several people, and possibly pets). Use them strictly as identity references: keep every person's face, facial features, eye color, skin tone, hairline, hair, age and body build exactly identical and instantly recognizable, never mix features between people, and do not add anyone who is not in the photos.`
+    : `${n > 1 ? `The ${n} attached reference photos all show the same person.` : `The attached reference photo shows the person to feature.`} Use them strictly as identity reference: keep the face, facial features, eye color, skin tone, hairline, hair, age and body build exactly identical and instantly recognizable. Wherever the description says "the man/woman/person in the attached photo", it means this person.`;
+  return `${ref} Do not copy the background, clothing, lighting or pose of the reference photos unless the description asks for it.
 
 SCENE DESCRIPTION:
 ${userPrompt}
 
-OUTPUT: a single photorealistic image, aspect ratio ${ar}. No watermark, no border, and no text or logo unless the scene description explicitly asks for typography (then render that exact text cleanly).`;
+OUTPUT: a single image in the style described above (photorealistic unless the description asks for an illustration, cartoon or other style), aspect ratio ${ar}. No watermark, no border, and no text or logo unless the scene description explicitly asks for typography (then render that exact text cleanly).`;
 }
 
 async function generate() {
